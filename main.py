@@ -3,6 +3,9 @@
 
 Writes one original line (1-280 chars) to /output/entry.txt, or to the
 path in ENTRY_OUTPUT when set (for local testing).
+The line spends the last $100 on one last proper dinner with mum —
+groceries, good wine, flowers — because the last money should feed
+the person who fed the entrant.
 Python 3.13 stdlib only, deterministic, no network, no secrets.
 """
 
@@ -19,6 +22,7 @@ ENTRY = (
 def main() -> None:
     out = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     assert 1 <= len(ENTRY) <= 280, len(ENTRY)
+    assert "\n" not in ENTRY and "\r" not in ENTRY, "entry must be one line"
     assert ENTRY.strip() == ENTRY
     parent = os.path.dirname(out)
     if parent:
